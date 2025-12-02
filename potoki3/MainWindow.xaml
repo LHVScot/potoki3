@@ -1,0 +1,186 @@
+﻿<Window x:Class="ThreadTasks.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Задания по потокам" Height="600" Width="900">
+    <TabControl>
+        <!-- Задание 1 -->
+        <TabItem Header="Задание 1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Поток чисел:" Margin="5"/>
+                <ComboBox Grid.Row="0" Grid.Column="1" x:Name="numPriorityCombo" SelectedIndex="2" Margin="5">
+                    <ComboBoxItem Content="Lowest"/>
+                    <ComboBoxItem Content="BelowNormal"/>
+                    <ComboBoxItem Content="Normal"/>
+                    <ComboBoxItem Content="AboveNormal"/>
+                    <ComboBoxItem Content="Highest"/>
+                </ComboBox>
+                <Button Grid.Row="0" Grid.Column="2" x:Name="startNumBtn" Content="Старт чисел" Click="StartNumBtn_Click" Margin="5"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Поток букв:" Margin="5"/>
+                <ComboBox Grid.Row="1" Grid.Column="1" x:Name="letterPriorityCombo" SelectedIndex="2" Margin="5">
+                    <ComboBoxItem Content="Lowest"/>
+                    <ComboBoxItem Content="BelowNormal"/>
+                    <ComboBoxItem Content="Normal"/>
+                    <ComboBoxItem Content="AboveNormal"/>
+                    <ComboBoxItem Content="Highest"/>
+                </ComboBox>
+                <Button Grid.Row="1" Grid.Column="2" x:Name="startLetterBtn" Content="Старт букв" Click="StartLetterBtn_Click" Margin="5"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Поток символов:" Margin="5"/>
+                <ComboBox Grid.Row="2" Grid.Column="1" x:Name="charPriorityCombo" SelectedIndex="2" Margin="5">
+                    <ComboBoxItem Content="Lowest"/>
+                    <ComboBoxItem Content="BelowNormal"/>
+                    <ComboBoxItem Content="Normal"/>
+                    <ComboBoxItem Content="AboveNormal"/>
+                    <ComboBoxItem Content="Highest"/>
+                </ComboBox>
+                <Button Grid.Row="2" Grid.Column="2" x:Name="startCharBtn" Content="Старт символов" Click="StartCharBtn_Click" Margin="5"/>
+
+                <Button Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" x:Name="stopAllBtn" Content="Остановить все" Click="StopAllBtn_Click" Margin="5"/>
+
+                <TextBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" x:Name="outputBox" IsReadOnly="True" VerticalScrollBarVisibility="Auto" Margin="5"/>
+            </Grid>
+        </TabItem>
+
+        <!-- Задания 2-3 -->
+        <TabItem Header="Задания 2-3">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Исходный файл:" Margin="5"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="sourceFileBox" Margin="5"/>
+                <Button Grid.Row="0" Grid.Column="2" x:Name="browseSourceBtn" Content="..." Click="BrowseSourceBtn_Click" Margin="5"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Куда копировать:" Margin="5"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="destFileBox" Margin="5"/>
+                <Button Grid.Row="1" Grid.Column="2" x:Name="browseDestBtn" Content="..." Click="BrowseDestBtn_Click" Margin="5"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Количество потоков:" Margin="5"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="threadCountBox" Text="4" Margin="5"/>
+
+                <ProgressBar Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" x:Name="copyProgress" Height="20" Margin="5"/>
+
+                <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="startCopyBtn" Content="Старт" Click="StartCopyBtn_Click" Margin="5" Width="80"/>
+                    <Button x:Name="pauseCopyBtn" Content="Пауза" Click="PauseCopyBtn_Click" Margin="5" Width="80"/>
+                    <Button x:Name="stopCopyBtn" Content="Стоп" Click="StopCopyBtn_Click" Margin="5" Width="80"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3" x:Name="copyStatus" Margin="5"/>
+
+                <TextBox Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" x:Name="copyLog" IsReadOnly="True" VerticalScrollBarVisibility="Auto" Margin="5"/>
+            </Grid>
+        </TabItem>
+
+        <!-- Задание 6 -->
+        <TabItem Header="Задание 6">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Число:" Margin="5"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="factorialBox" Margin="5"/>
+
+                <Button Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" x:Name="calcFactBtn" Content="Вычислить факториал" Click="CalcFactBtn_Click" Margin="5"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Результат:" Margin="5"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="factorialResult" IsReadOnly="True" Margin="5"/>
+
+                <ProgressBar Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" x:Name="factProgress" Height="20" Margin="5" Visibility="Hidden"/>
+            </Grid>
+        </TabItem>
+
+        <!-- Задание 7 -->
+        <TabItem Header="Задание 7">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Число:" Margin="5"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="powerBaseBox" Margin="5"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Степень:" Margin="5"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="powerExpBox" Margin="5"/>
+
+                <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" x:Name="calcPowerBtn" Content="Вычислить степень" Click="CalcPowerBtn_Click" Margin="5"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Результат:" Margin="5"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="powerResult" IsReadOnly="True" Margin="5"/>
+
+                <ProgressBar Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" x:Name="powerProgress" Height="20" Margin="5" Visibility="Hidden"/>
+            </Grid>
+        </TabItem>
+
+        <!-- Задание 8 -->
+        <TabItem Header="Задание 8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" x:Name="textInput" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="5"/>
+
+                <Button Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" x:Name="analyzeTextBtn" Content="Анализировать текст" Click="AnalyzeTextBtn_Click" Margin="5"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Гласные:" Margin="5"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="vowelsCount" IsReadOnly="True" Margin="5"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Согласные:" Margin="5"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="consonantsCount" IsReadOnly="True" Margin="5"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="Всего символов:" Margin="5"/>
+                <TextBox Grid.Row="4" Grid.Column="1" x:Name="totalCharsCount" IsReadOnly="True" Margin="5"/>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>
